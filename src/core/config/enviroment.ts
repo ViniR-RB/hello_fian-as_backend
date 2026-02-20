@@ -53,5 +53,12 @@ export default class EnvironmentVariables {
 
 
 
-  static
+  @IsString()
+  REDIS_HOST: string;
+
+  @IsNumber()
+  REDIS_PORT: number;
+
+  @IsString()
+  REDIS_PASSWORD: string;
 }
