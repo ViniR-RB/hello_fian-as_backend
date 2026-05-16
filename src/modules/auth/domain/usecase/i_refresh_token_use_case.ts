@@ -1,8 +1,8 @@
 import UseCase from '@/core/interface/use_case';
 import AuthTokenEntity from '@/modules/auth/domain/entities/auth_token.entity';
 
-export default interface IRefreshTokenUseCase
-  extends UseCase<RefreshTokenParam, RefreshTokenResponse> {}
+type IRefreshTokenUseCase = UseCase<RefreshTokenParam, RefreshTokenResponse>;
+export default IRefreshTokenUseCase;
 
 export class RefreshTokenParam {
   constructor(public readonly sub: number) {}

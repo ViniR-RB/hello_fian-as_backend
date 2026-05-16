@@ -17,7 +17,10 @@ export function createUserRepositoryMock(): MockUserRepository {
   };
 }
 
-export function mockFindOneSuccess(mock: MockUserRepository, user?: UserEntity): void {
+export function mockFindOneSuccess(
+  mock: MockUserRepository,
+  user?: UserEntity,
+): void {
   mock.findOne.mockResolvedValue(right(user ?? makeUserEntity()));
 }
 
@@ -25,15 +28,24 @@ export function mockFindOneNotFound(mock: MockUserRepository): void {
   mock.findOne.mockResolvedValue(left(new UserRepositoryNotFoundException()));
 }
 
-export function mockFindOneError(mock: MockUserRepository, error: AppException): void {
+export function mockFindOneError(
+  mock: MockUserRepository,
+  error: AppException,
+): void {
   mock.findOne.mockResolvedValue(left(error));
 }
 
-export function mockSaveSuccess(mock: MockUserRepository, user?: UserEntity): void {
+export function mockSaveSuccess(
+  mock: MockUserRepository,
+  user?: UserEntity,
+): void {
   mock.save.mockResolvedValue(right(user ?? makeUserEntity()));
 }
 
-export function mockSaveError(mock: MockUserRepository, error: AppException): void {
+export function mockSaveError(
+  mock: MockUserRepository,
+  error: AppException,
+): void {
   mock.save.mockResolvedValue(left(error));
 }
 

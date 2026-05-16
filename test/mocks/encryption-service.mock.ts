@@ -19,7 +19,10 @@ export function mockHashStringSuccess(
   mock.hashString.mockResolvedValue(hash ?? USER_CONSTANTS.hashedPassword);
 }
 
-export function mockIsMatchSuccess(mock: MockEncryptionService, match = true): void {
+export function mockIsMatchSuccess(
+  mock: MockEncryptionService,
+  match = true,
+): void {
   mock.isMatch.mockResolvedValue(match);
 }
 

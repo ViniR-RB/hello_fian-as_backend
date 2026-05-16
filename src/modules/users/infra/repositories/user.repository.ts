@@ -20,8 +20,8 @@ export default class UserRepository implements IUserRepository {
     private userRepository: Repository<UserModel>,
   ) {}
   create(entity: UserEntity): UserModel {
-     const userModel = this.userRepository.create(UserMapper.toModel(entity));
-     return userModel;
+    const userModel = this.userRepository.create(UserMapper.toModel(entity));
+    return userModel;
   }
   async findOne(
     query: UserQueryOptions,
