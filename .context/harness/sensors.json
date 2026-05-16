@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "generatedAt": "2026-05-15T14:27:53.564Z",
+  "source": "customized",
+  "stack": {
+    "primaryLanguage": "typescript",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "frameworks": [
+      "nestjs"
+    ],
+    "buildTools": [
+      "docker-compose"
+    ],
+    "testFrameworks": [
+      "jest"
+    ],
+    "packageManager": "pnpm"
+  },
+  "sensors": [
+    {
+      "id": "lint",
+      "name": "Lint",
+      "description": "Run ESLint with TypeScript rules",
+      "severity": "warning",
+      "command": "pnpm run lint",
+      "script": "lint"
+    },
+    {
+      "id": "test",
+      "name": "Test",
+      "description": "Run Jest unit tests (all *.spec.ts files)",
+      "severity": "critical",
+      "command": "pnpm test -- --runInBand",
+      "script": "test"
+    },
+    {
+      "id": "typecheck",
+      "name": "Type Check",
+      "description": "Validate TypeScript types without emitting files",
+      "severity": "warning",
+      "command": "pnpm exec tsc --noEmit",
+      "script": null
+    }
+  ]
+}
