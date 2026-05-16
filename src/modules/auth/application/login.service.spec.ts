@@ -73,8 +73,12 @@ describe('LoginService', () => {
       expect(result.value).toBeInstanceOf(LoginResponse);
       const response = result.value as LoginResponse;
       expect(response.authTokenEntity).toBeInstanceOf(AuthTokenEntity);
-      expect(response.authTokenEntity.accessToken).toBe(TOKEN_CONSTANTS.accessToken);
-      expect(response.authTokenEntity.refreshToken).toBe(TOKEN_CONSTANTS.refreshToken);
+      expect(response.authTokenEntity.accessToken).toBe(
+        TOKEN_CONSTANTS.accessToken,
+      );
+      expect(response.authTokenEntity.refreshToken).toBe(
+        TOKEN_CONSTANTS.refreshToken,
+      );
     });
 
     it('queries findOne with email and the required selectFields', async () => {
@@ -146,7 +150,10 @@ describe('LoginService', () => {
     });
 
     it('returns Left with original AppException when sign throws an AppException', async () => {
-      const jwtAppError = new AppException('JWT signing configuration error', 503);
+      const jwtAppError = new AppException(
+        'JWT signing configuration error',
+        503,
+      );
       mockFindOneSuccess(userRepository, makeUserEntity());
       mockIsMatchSuccess(encryptionService, true);
       jwtTokenService.sign.mockRejectedValue(jwtAppError);

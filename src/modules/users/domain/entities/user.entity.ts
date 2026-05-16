@@ -39,7 +39,9 @@ export default class UserEntity {
     }
   }
 
-  static create(props: Omit<UserEntityProps, "id" | "createdAt" | "updatedAt">) {
+  static create(
+    props: Omit<UserEntityProps, 'id' | 'createdAt' | 'updatedAt'>,
+  ) {
     this.validade(props);
     return new UserEntity({
       ...props,
@@ -61,20 +63,20 @@ export default class UserEntity {
     if (!this.props.id) {
       throw new UserDomainException('User Id has no generated');
     }
-    return this.props.id!;
+    return this.props.id;
   }
   get email() {
-    return this.props.email!;
+    return this.props.email;
   }
 
   get password() {
     return this.props.password;
   }
   get createdAt() {
-    return this.props.createdAt!;
+    return this.props.createdAt;
   }
   get updatedAt() {
-    return this.props.updatedAt!;
+    return this.props.updatedAt;
   }
 
   toObject() {

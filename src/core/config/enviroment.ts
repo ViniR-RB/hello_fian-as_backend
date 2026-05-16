@@ -51,8 +51,6 @@ export default class EnvironmentVariables {
   @IsNotEmpty()
   REFRESH_TOKEN_EXPIRES_IN_SECONDS: number;
 
-
-
   @IsString()
   REDIS_HOST: string;
 

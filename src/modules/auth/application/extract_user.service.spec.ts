@@ -12,7 +12,10 @@ import {
   MockUserRepository,
 } from '@test/mocks/user-repository.mock';
 import { makeUserEntity, USER_CONSTANTS } from '@test/constants/auth.constants';
-import { UserRepositoryException, UserRepositoryNotFoundException } from '@/modules/users/exceptions/user_repository.exception';
+import {
+  UserRepositoryException,
+  UserRepositoryNotFoundException,
+} from '@/modules/users/exceptions/user_repository.exception';
 import UserEntity from '@/modules/users/domain/entities/user.entity';
 
 describe('ExtractUserService', () => {

@@ -13,7 +13,10 @@ import {
   MockJwtTokenService,
   resetJwtTokenServiceMock,
 } from '@test/mocks/jwt-token-service.mock';
-import { TOKEN_CONSTANTS, USER_CONSTANTS } from '@test/constants/auth.constants';
+import {
+  TOKEN_CONSTANTS,
+  USER_CONSTANTS,
+} from '@test/constants/auth.constants';
 
 describe('RefreshTokenService', () => {
   let service: RefreshTokenService;
@@ -41,7 +44,9 @@ describe('RefreshTokenService', () => {
       const response = result.value as RefreshTokenResponse;
       expect(response.authTokens).toBeInstanceOf(AuthTokenEntity);
       expect(response.authTokens.accessToken).toBe(TOKEN_CONSTANTS.accessToken);
-      expect(response.authTokens.refreshToken).toBe(TOKEN_CONSTANTS.refreshToken);
+      expect(response.authTokens.refreshToken).toBe(
+        TOKEN_CONSTANTS.refreshToken,
+      );
     });
 
     it('signs access token first, then refresh token, both with the correct sub', async () => {

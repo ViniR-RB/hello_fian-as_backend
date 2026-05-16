@@ -1,4 +1,4 @@
-import AppException from "@/core/exceptions/app_exception";
+import AppException from '@/core/exceptions/app_exception';
 
 export default class JsonWebServiceException extends AppException {
   constructor(message: string, statusCode: number = 400, cause?: Error) {

@@ -1,8 +1,8 @@
 import UseCase from '@/core/interface/use_case';
 import AuthTokenEntity from '@/modules/auth/domain/entities/auth_token.entity';
 
-export default interface ILoginUseCase
-  extends UseCase<LoginParam, LoginResponse> {}
+type ILoginUseCase = UseCase<LoginParam, LoginResponse>;
+export default ILoginUseCase;
 
 export class LoginParam {
   constructor(

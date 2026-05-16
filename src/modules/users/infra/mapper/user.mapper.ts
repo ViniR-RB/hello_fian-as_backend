@@ -2,7 +2,10 @@ import BaseMapper from '@/core/mappers/base.mapper';
 import UserEntity from '@/modules/users/domain/entities/user.entity';
 import UserModel from '@/modules/users/infra/models/user.model';
 
-export default abstract class UserMapper extends BaseMapper<UserEntity, UserModel> {
+export default abstract class UserMapper extends BaseMapper<
+  UserEntity,
+  UserModel
+> {
   static toEntity(userModel: UserModel): UserEntity {
     return UserEntity.fromData({
       id: userModel.id,

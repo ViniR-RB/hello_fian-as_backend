@@ -50,7 +50,7 @@ export default tseslint.config(
       '@typescript-eslint/no-base-to-string': 'off',
       '@typescript-eslint/unbound-method': 'off',
       '@typescript-eslint/only-throw-error': 'off',
-      "arrow-parens": ["error", "avoid"],
+      "arrow-parens": ["error", "as-needed"],
     },
   },
 );
