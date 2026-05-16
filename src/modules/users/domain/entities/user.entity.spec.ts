@@ -1,28 +1,31 @@
 import UserEntity from './user.entity';
+import { USER_CONSTANTS } from '@test/constants/auth.constants';
 
 describe('UserEntity', () => {
   it('should create a valid user', () => {
     const user = UserEntity.create({
-      id: 1,
-      email: 'valid@email.com',
-      name: 'Valid User',
-      password: 'StrongPassword123',
+      email: USER_CONSTANTS.email,
+      name: USER_CONSTANTS.name,
+      password: USER_CONSTANTS.password,
     });
-    expect(user.toObject()).toEqual({
-      id: 1,
-      email: 'valid@email.com',
-      name: 'Valid User',
-      password: 'StrongPassword123',
-    });
+    expect(user.toObject()).toEqual(
+      expect.objectContaining({
+        id: undefined,
+        email: USER_CONSTANTS.email,
+        name: USER_CONSTANTS.name,
+        password: USER_CONSTANTS.password,
+        createdAt: expect.any(Date),
+        updatedAt: expect.any(Date),
+      }),
+    );
   });
 
   it('should throw an exception for invalid email', () => {
     expect(() =>
       UserEntity.create({
-        id: 2,
         email: 'invalid-email',
-        name: 'User',
-        password: 'StrongPassword123',
+        name: USER_CONSTANTS.name,
+        password: USER_CONSTANTS.password,
       }),
     ).toThrow('Invalid email');
   });
@@ -30,10 +33,9 @@ describe('UserEntity', () => {
   it('should throw an exception for invalid name', () => {
     expect(() =>
       UserEntity.create({
-        id: 3,
-        email: 'valid@email.com',
+        email: USER_CONSTANTS.email,
         name: '',
-        password: 'StrongPassword123',
+        password: USER_CONSTANTS.password,
       }),
     ).toThrow('Invalid name');
   });
@@ -41,9 +43,8 @@ describe('UserEntity', () => {
   it('should throw an exception for invalid password', () => {
     expect(() =>
       UserEntity.create({
-        id: 4,
-        email: 'valid@email.com',
-        name: 'User',
+        email: USER_CONSTANTS.email,
+        name: USER_CONSTANTS.name,
         password: '123',
       }),
     ).toThrow('Invalid password');
