@@ -2,6 +2,7 @@ import CoreModule from '@/core/core_module';
 import ConfigurationService from '@/core/services/configuration.service';
 import AuthModule from '@/modules/auth/auth.module';
 import QueueModule from '@/modules/queue/queue.module';
+import TransactionsModule from '@/modules/transactions/transactions.module';
 import UsersModule from '@/modules/users/users.module';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -29,6 +30,7 @@ import { AppService } from './app.service';
     QueueModule,
     UsersModule,
     AuthModule,
+    TransactionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
